@@ -1,0 +1,11 @@
+{
+    "platforms":  [
+                      "windows/amd64",
+                      "linux/amd64",
+                      "darwin/amd64",
+                      "darwin/arm64"
+                  ],
+    "download_url_template":  "/api/v1/downloads/agent/1.0.0/{platform}",
+    "version":  "1.0.0",
+    "build_time":  "2025-12-02T11:00:19Z"
+}

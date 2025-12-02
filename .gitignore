@@ -1,0 +1,33 @@
+# General
+.DS_Store
+.env
+.idea/
+.vscode/
+*.log
+
+# Frontend (Node.js/React)
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.eslintcache
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# Backend (Python)
+backend/__pycache__/
+backend/*.py[cod]
+backend/venv/
+backend/.pytest_cache/
+backend/downloads/agents/v*/
+backend/downloads/agents/*.exe
+backend/downloads/agents/*.sha256
+
+# Agents (Go)
+agents/bin/
+agents/vendor/
+agents/*.exe
+agents/*.test
+agents/agent-linux-amd64
+agents/agent-darwin-amd64
+agents/agent-darwin-arm64

@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pydantic
+python-dotenv
+python-multipart
+pyjwt
+requests
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+email-validator
