@@ -1,31 +1,31 @@
 {
-    "platforms":  [
-                      {
-                          "sha256":  "B3AC76CE3230C8BC23AC23775F920585334FB6793C1E5CB88DC333F9BCBB1620",
-                          "name":  "windows/amd64",
-                          "filename":  "agent-windows-amd64.exe",
-                          "size":  7817728
-                      },
-                      {
-                          "sha256":  "8B6C462BB3531FC5CC907443EF15EAB995016814FF765E81D9487E2EF1DF92BF",
-                          "name":  "linux/amd64",
-                          "filename":  "agent-linux-amd64",
-                          "size":  7585976
-                      },
-                      {
-                          "sha256":  "3ED474762F37EA874377B36ADB4812277D4E750F977C10DD02655318458A4B26",
-                          "name":  "darwin/amd64",
-                          "filename":  "agent-darwin-amd64",
-                          "size":  7743072
-                      },
-                      {
-                          "sha256":  "25C0C43477317E23B2CA934A7A6AB8942E598072EDB335ADBCADDC26637F812A",
-                          "name":  "darwin/arm64",
-                          "filename":  "agent-darwin-arm64",
-                          "size":  7254434
-                      }
-                  ],
-    "git_commit":  "unknown",
-    "version":  "1.0.0",
-    "build_time":  "2025-12-02T11:00:19Z"
+    "platforms": [
+        {
+            "sha256": "B3AC76CE3230C8BC23AC23775F920585334FB6793C1E5CB88DC333F9BCBB1620",
+            "name": "windows/amd64",
+            "filename": "agent-windows-amd64.exe",
+            "size": 7817728
+        },
+        {
+            "sha256": "8B6C462BB3531FC5CC907443EF15EAB995016814FF765E81D9487E2EF1DF92BF",
+            "name": "linux/amd64",
+            "filename": "agent-linux-amd64",
+            "size": 7585976
+        },
+        {
+            "sha256": "3ED474762F37EA874377B36ADB4812277D4E750F977C10DD02655318458A4B26",
+            "name": "darwin/amd64",
+            "filename": "agent-darwin-amd64",
+            "size": 7743072
+        },
+        {
+            "sha256": "25C0C43477317E23B2CA934A7A6AB8942E598072EDB335ADBCADDC26637F812A",
+            "name": "darwin/arm64",
+            "filename": "agent-darwin-arm64",
+            "size": 7254434
+        }
+    ],
+    "git_commit": "unknown",
+    "version": "1.0.0",
+    "build_time": "2025-12-02T11:00:19Z"
 }

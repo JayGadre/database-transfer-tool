@@ -27,50 +27,64 @@ export default function Signup() {
   };
 
   return (
-    <div className="flex items-center justify-center py-12">
-      <Card className="w-full max-w-md shadow-xl bg-white/80 backdrop-blur-xl rounded-2xl">
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black px-4">
+      <Card className="w-full max-w-md bg-slate-900/60 border border-slate-800 backdrop-blur-xl shadow-2xl rounded-2xl">
         <CardContent className="p-8">
-          <div className="flex flex-col items-center gap-2 mb-6">
-            <UserPlus className="w-10 h-10 text-green-600" />
-            <h2 className="text-3xl font-semibold text-gray-800">
+          {/* HEADER */}
+          <div className="flex flex-col items-center gap-3 mb-8">
+            <UserPlus className="w-12 h-12 text-emerald-400 drop-shadow" />
+            <h2 className="text-3xl font-bold text-gray-100 tracking-tight">
               Create Account
             </h2>
-            <p className="text-gray-500 text-sm">Sign up to get started</p>
+            <p className="text-gray-400 text-sm">
+              Sign up to start using GitDB
+            </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <Label>Email</Label>
+          {/* FORM */}
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Email */}
+            <div className="space-y-1">
+              <Label className="text-gray-200">Email</Label>
               <Input
                 type="email"
                 value={email}
+                placeholder="example@mail.com"
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="mt-1"
+                className="bg-slate-800/70 border-slate-700 text-gray-100 placeholder-gray-400"
               />
             </div>
 
-            <div>
-              <Label>Password</Label>
+            {/* Password */}
+            <div className="space-y-1">
+              <Label className="text-gray-200">Password</Label>
               <Input
                 type="password"
                 value={password}
+                placeholder="••••••••"
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="mt-1"
+                className="bg-slate-800/70 border-slate-700 text-gray-100 placeholder-gray-400"
               />
             </div>
 
+            {/* Signup Button */}
             <Button
               type="submit"
-              className="w-full text-white text-md py-2 bg-green-600 hover:bg-green-700"
+              className="w-full text-md py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-semibold rounded-lg shadow-lg shadow-emerald-500/20 transition-all"
             >
               Sign Up
             </Button>
 
-            <div className="text-center text-sm text-gray-600">
-              <Link to="/" className="text-blue-600 hover:underline">
-                Already have an account? Login
+            {/* Switch to Login */}
+            <div className="text-center text-sm text-gray-400">
+              <span>Already have an account? </span>
+              <Link
+                to="/login"
+                className="text-emerald-400 hover:underline font-medium"
+              >
+                Login
               </Link>
             </div>
           </form>

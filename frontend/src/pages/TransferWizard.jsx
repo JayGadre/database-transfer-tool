@@ -20,7 +20,13 @@ import {
   SelectItem,
 } from "../components/ui/select";
 import { Badge } from "../components/ui/badge";
-import { Database, Server, ChevronRight, ChevronLeft } from "lucide-react";
+import {
+  Database,
+  Server,
+  ChevronRight,
+  ChevronLeft,
+  AlertTriangle,
+} from "lucide-react";
 
 export default function TransferWizard() {
   const [step, setStep] = useState(1);
@@ -35,7 +41,7 @@ export default function TransferWizard() {
     port: 5432,
     user: "postgres",
     password: "",
-    dbname: "postgres", // initial DB
+    dbname: "postgres",
   });
   const [sourceConnected, setSourceConnected] = useState(false);
   const [sourceDbs, setSourceDbs] = useState([]);
@@ -105,7 +111,6 @@ export default function TransferWizard() {
         return;
       }
 
-      // Fetch DB lists for both sides
       try {
         const srcRes = await getDatabasesDynamic(
           parseInt(sourceConfig.agentId),
@@ -164,7 +169,7 @@ export default function TransferWizard() {
         port: parseInt(sourceConfig.port),
         user: sourceConfig.user,
         password: sourceConfig.password,
-        dbname: dbName, // connect directly to selected DB
+        dbname: dbName,
       };
 
       const res = await getTablesDynamic(
@@ -221,21 +226,21 @@ export default function TransferWizard() {
     connected,
     connectHandler
   ) => (
-    <Card className="shadow-lg bg-white/80 backdrop-blur-xl rounded-2xl">
+    <Card className="border border-slate-800 bg-slate-900/70 backdrop-blur-xl rounded-2xl text-gray-100">
       <CardContent className="p-5 space-y-5">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <Server className="w-5 h-5 text-blue-600" />
+            <Server className="w-5 h-5 text-emerald-300" />
             <h3 className="font-semibold text-lg capitalize">
               {side} Database
             </h3>
           </div>
           <Badge
-            className={
+            className={`text-xs px-3 py-1 rounded-full border ${
               connected
-                ? "bg-green-100 text-green-700"
-                : "bg-gray-100 text-gray-600"
-            }
+                ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                : "bg-slate-800 text-slate-400 border-slate-700"
+            }`}
           >
             {connected ? "Connected" : "Not connected"}
           </Badge>
@@ -243,15 +248,15 @@ export default function TransferWizard() {
 
         {/* Agent */}
         <div className="space-y-1">
-          <Label>Agent</Label>
+          <Label className="text-slate-200 text-sm">Agent</Label>
           <Select
             value={config.agentId}
             onValueChange={(val) => setConfig({ ...config, agentId: val })}
           >
-            <SelectTrigger>
+            <SelectTrigger className="bg-slate-900 border-slate-700 text-slate-100">
               <SelectValue placeholder="Select agent" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-slate-900 text-slate-100 border-slate-700">
               {agents.map((a) => (
                 <SelectItem key={a.id} value={String(a.id)}>
                   {a.name}
@@ -263,15 +268,15 @@ export default function TransferWizard() {
 
         {/* Type */}
         <div className="space-y-1">
-          <Label>Type</Label>
+          <Label className="text-slate-200 text-sm">Type</Label>
           <Select
             value={config.type}
             onValueChange={(val) => setConfig({ ...config, type: val })}
           >
-            <SelectTrigger>
+            <SelectTrigger className="bg-slate-900 border-slate-700 text-slate-100">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-slate-900 text-slate-100 border-slate-700">
               <SelectItem value="postgres">PostgreSQL</SelectItem>
               <SelectItem value="mysql">MySQL</SelectItem>
             </SelectContent>
@@ -281,18 +286,20 @@ export default function TransferWizard() {
         {/* Host + Port */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <Label>Host</Label>
+            <Label className="text-slate-200 text-sm">Host</Label>
             <Input
               value={config.host}
               onChange={(e) => setConfig({ ...config, host: e.target.value })}
+              className="bg-slate-900 border-slate-700 text-slate-100"
             />
           </div>
           <div className="space-y-1">
-            <Label>Port</Label>
+            <Label className="text-slate-200 text-sm">Port</Label>
             <Input
               type="number"
               value={config.port}
               onChange={(e) => setConfig({ ...config, port: e.target.value })}
+              className="bg-slate-900 border-slate-700 text-slate-100"
             />
           </div>
         </div>
@@ -300,31 +307,34 @@ export default function TransferWizard() {
         {/* User + Password */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <Label>User</Label>
+            <Label className="text-slate-200 text-sm">User</Label>
             <Input
               value={config.user}
               onChange={(e) => setConfig({ ...config, user: e.target.value })}
+              className="bg-slate-900 border-slate-700 text-slate-100"
             />
           </div>
           <div className="space-y-1">
-            <Label>Password</Label>
+            <Label className="text-slate-200 text-sm">Password</Label>
             <Input
               type="password"
               value={config.password}
               onChange={(e) =>
                 setConfig({ ...config, password: e.target.value })
               }
+              className="bg-slate-900 border-slate-700 text-slate-100"
             />
           </div>
         </div>
 
         {/* Initial DB */}
         <div className="space-y-1">
-          <Label>Initial DB</Label>
+          <Label className="text-slate-200 text-sm">Initial DB</Label>
           <Input
             value={config.dbname}
             onChange={(e) => setConfig({ ...config, dbname: e.target.value })}
             placeholder="postgres / mysql / etc."
+            className="bg-slate-900 border-slate-700 text-slate-100"
           />
         </div>
 
@@ -332,74 +342,62 @@ export default function TransferWizard() {
           type="button"
           onClick={() => connectHandler(side)}
           className={`w-full flex items-center justify-center gap-2 ${
-            connected ? "bg-green-600 hover:bg-green-700" : ""
+            connected
+              ? "bg-emerald-600 hover:bg-emerald-500"
+              : "bg-sky-700 hover:bg-sky-600"
           }`}
         >
-          {connected ? (
-            <>Connected</>
-          ) : (
-            <>
-              Connect
-              <ChevronRight className="w-4 h-4" />
-            </>
-          )}
+          {connected ? "Connected" : "Connect"}
+          {!connected && <ChevronRight className="w-4 h-4" />}
         </Button>
       </CardContent>
     </Card>
   );
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="max-w-6xl mx-auto p-6 space-y-8 text-gray-100">
       {/* Header */}
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-3">
-          <Database className="w-7 h-7 text-blue-600" />
-          <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-              Create Transfer Job
-            </h2>
-            <p className="text-gray-500 text-sm">
-              Configure your source & destination, then pick tables to move.
-            </p>
-          </div>
+      <div className="flex items-center gap-3">
+        <Database className="w-8 h-8 text-emerald-300" />
+        <div>
+          <h2 className="text-3xl font-bold">Create Transfer Job</h2>
+          <p className="text-slate-400 text-sm">
+            Configure source & destination, then choose the tables to move.
+          </p>
         </div>
       </div>
 
       {/* Step Indicator */}
-      <div className="flex items-center gap-4 mb-4">
+      <div className="flex items-center gap-6 text-sm">
         <div className="flex items-center gap-2">
           <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+            className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold border ${
               step === 1
-                ? "bg-blue-600 text-white"
-                : "bg-blue-100 text-blue-700"
+                ? "bg-emerald-400 text-slate-900 border-emerald-300"
+                : "bg-slate-800 text-slate-400 border-slate-700"
             }`}
           >
             1
           </div>
-          <span className="text-sm md:text-base text-gray-700">
-            Connections
-          </span>
+          <span>Connections</span>
         </div>
-        <ChevronRight className="w-4 h-4 text-gray-400" />
+        <ChevronRight className="w-4 h-4 text-slate-500" />
         <div className="flex items-center gap-2">
           <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+            className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold border ${
               step === 2
-                ? "bg-blue-600 text-white"
-                : "bg-blue-100 text-blue-700"
+                ? "bg-emerald-400 text-slate-900 border-emerald-300"
+                : "bg-slate-800 text-slate-400 border-slate-700"
             }`}
           >
             2
           </div>
-          <span className="text-sm md:text-base text-gray-700">
-            Databases & Tables
-          </span>
+          <span>Databases & Tables</span>
         </div>
       </div>
 
       {/* Step Content */}
-      <Card className="shadow-xl bg-white/80 backdrop-blur-xl rounded-2xl">
+      <Card className="border border-slate-800 bg-slate-950/70 backdrop-blur-xl rounded-2xl">
         <CardContent className="p-6 space-y-6">
           {step === 1 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -423,20 +421,22 @@ export default function TransferWizard() {
           {step === 2 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Source Selection */}
-              <Card className="bg-white border rounded-2xl">
+              <Card className="bg-slate-900/70 border border-slate-800 rounded-2xl text-gray-100">
                 <CardContent className="p-4 space-y-4">
                   <h3 className="font-semibold text-lg">Source Selection</h3>
 
                   <div className="space-y-2">
-                    <Label>Select Database</Label>
+                    <Label className="text-slate-200 text-sm">
+                      Select Database
+                    </Label>
                     <Select
                       value={selectedSourceDb}
                       onValueChange={handleSourceDbChange}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger className="bg-slate-900 border-slate-700 text-slate-100">
                         <SelectValue placeholder="Select source database" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="bg-slate-900 text-slate-100 border-slate-700">
                         {sourceDbs.map((db) => (
                           <SelectItem key={db} value={db}>
                             {db}
@@ -448,21 +448,24 @@ export default function TransferWizard() {
 
                   {selectedSourceDb && (
                     <div className="space-y-2">
-                      <Label>Select Tables</Label>
-                      <div className="border rounded-xl max-h-64 overflow-y-auto p-3 space-y-2 bg-gray-50">
+                      <Label className="text-slate-200 text-sm">
+                        Select Tables
+                      </Label>
+                      <div className="border border-slate-800 rounded-xl max-h-64 overflow-y-auto p-3 space-y-2 bg-slate-950/60">
                         {sourceTables.length === 0 && (
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-slate-500 flex items-center gap-1">
+                            <AlertTriangle className="w-4 h-4" />
                             No tables found or failed to load.
                           </p>
                         )}
                         {sourceTables.map((table) => (
                           <label
                             key={table}
-                            className="flex items-center gap-2 text-sm cursor-pointer"
+                            className="flex items-center gap-2 text-sm cursor-pointer text-slate-200"
                           >
                             <input
                               type="checkbox"
-                              className="accent-blue-600"
+                              className="accent-emerald-400"
                               checked={selectedTables.includes(table)}
                               onChange={() => handleTableToggle(table)}
                             />
@@ -476,22 +479,24 @@ export default function TransferWizard() {
               </Card>
 
               {/* Destination Selection */}
-              <Card className="bg-white border rounded-2xl">
+              <Card className="bg-slate-900/70 border border-slate-800 rounded-2xl text-gray-100">
                 <CardContent className="p-4 space-y-4">
                   <h3 className="font-semibold text-lg">
                     Destination Selection
                   </h3>
 
                   <div className="space-y-2">
-                    <Label>Select Database</Label>
+                    <Label className="text-slate-200 text-sm">
+                      Select Database
+                    </Label>
                     <Select
                       value={selectedDestDb}
                       onValueChange={setSelectedDestDb}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger className="bg-slate-900 border-slate-700 text-slate-100">
                         <SelectValue placeholder="Select destination database" />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="bg-slate-900 text-slate-100 border-slate-700">
                         {destDbs.map((db) => (
                           <SelectItem key={db} value={db}>
                             {db}
@@ -506,12 +511,12 @@ export default function TransferWizard() {
           )}
 
           {/* Footer Buttons */}
-          <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
+          <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
             {step === 2 && (
               <Button
                 variant="outline"
                 onClick={handleBack}
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 border-slate-700 text-slate-200 hover:bg-slate-800"
               >
                 <ChevronLeft className="w-4 h-4" />
                 Back
@@ -519,7 +524,7 @@ export default function TransferWizard() {
             )}
             <Button
               onClick={handleNext}
-              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700"
+              className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900"
             >
               {step === 1 ? "Next" : "Start Transfer"}
               <ChevronRight className="w-4 h-4" />

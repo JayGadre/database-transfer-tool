@@ -23,47 +23,64 @@ export default function Login() {
   };
 
   return (
-    <div className="flex items-center justify-center py-12">
-      <Card className="w-full max-w-md shadow-xl bg-white/80 backdrop-blur-xl rounded-2xl">
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black px-4">
+      <Card className="w-full max-w-md bg-slate-900/60 border border-slate-800 backdrop-blur-xl shadow-2xl rounded-2xl">
         <CardContent className="p-8">
-          <div className="flex flex-col items-center gap-2 mb-6">
-            <LogIn className="w-10 h-10 text-blue-600" />
-            <h2 className="text-3xl font-semibold text-gray-800">
+          {/* HEADER */}
+          <div className="flex flex-col items-center gap-3 mb-8">
+            <LogIn className="w-12 h-12 text-emerald-400 drop-shadow" />
+            <h2 className="text-3xl font-bold text-gray-100 tracking-tight">
               Welcome Back
             </h2>
-            <p className="text-gray-500 text-sm">Login to continue</p>
+            <p className="text-gray-400 text-sm">
+              Login to continue using GitDB
+            </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <Label>Email</Label>
+          {/* FORM */}
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Email */}
+            <div className="space-y-1">
+              <Label className="text-gray-200">Email</Label>
               <Input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="mt-1"
+                className="bg-slate-800/70 border-slate-700 text-gray-100 placeholder-gray-400"
+                placeholder="example@mail.com"
               />
             </div>
 
-            <div>
-              <Label>Password</Label>
+            {/* Password */}
+            <div className="space-y-1">
+              <Label className="text-gray-200">Password</Label>
               <Input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="mt-1"
+                className="bg-slate-800/70 border-slate-700 text-gray-100 placeholder-gray-400"
+                placeholder="••••••••"
               />
             </div>
 
-            <Button type="submit" className="w-full text-white text-md py-2">
+            {/* Login Button */}
+            <Button
+              type="submit"
+              className="w-full text-md py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-semibold rounded-lg shadow-lg shadow-emerald-500/20 transition-all"
+            >
               Login
             </Button>
 
-            <div className="text-center text-sm text-gray-600">
-              <Link to="/signup" className="text-blue-600 hover:underline">
-                Don't have an account? Sign up
+            {/* Switch to Signup */}
+            <div className="text-center text-sm text-gray-400">
+              <span>Don't have an account? </span>
+              <Link
+                to="/signup"
+                className="text-emerald-400 hover:underline font-medium"
+              >
+                Sign up
               </Link>
             </div>
           </form>
