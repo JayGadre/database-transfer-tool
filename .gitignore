@@ -4,6 +4,7 @@
 .idea/
 .vscode/
 *.log
+.venv
 
 # Frontend (Node.js/React)
 frontend/node_modules/
